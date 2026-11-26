@@ -1,5 +1,5 @@
 --[[
-Ania Avatar for OBS Studio — v2.1.0 (MIT)
+Ania Avatar for OBS Studio — v2.1.1 (MIT)
 
 Adds your Ania avatar to the current scene in one click. The avatar comes from
 Ania Player (free, Windows and Linux), which lip-syncs it to your microphone or

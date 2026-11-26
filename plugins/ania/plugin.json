@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ania",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Create talking avatars, clone your own voice, make narrated videos with both (Ania Studio) and put the avatar on your screen (Ania Player). One sign-in to your Ania account; every spend asks first.",
   "author": {
     "name": "Ania Models",
@@ -10,5 +10,22 @@
   },
   "homepage": "https://avatar.diatech.solutions/connect-ai",
   "license": "MIT",
-  "keywords": ["avatar", "voice cloning", "video", "lip-sync", "text to speech", "presenter", "vtuber"]
+  "keywords": [
+    "avatar",
+    "voice cloning",
+    "video",
+    "lip-sync",
+    "text to speech",
+    "presenter",
+    "vtuber"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "ania": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
 }
