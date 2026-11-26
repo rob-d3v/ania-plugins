@@ -19,7 +19,7 @@ monthly spending cap for that connection.
 | Host | How |
 |---|---|
 | Claude Code | `/plugin install ania --marketplace rob-d3v/ania-plugins` (or `/plugin marketplace add rob-d3v/ania-plugins`, then `/plugin install ania@ania`); then `/mcp` → `plugin:ania:ania` → Authenticate |
-| Hermes Agent | `hermes mcp add ania --url https://mcp-avatar.diatech.solutions/mcp/ania --auth oauth` and `hermes mcp login ania`; skills: `hermes plugins install rob-d3v/ania-plugins/plugins/ania --enable` |
+| Hermes Agent | `hermes mcp add ania --url "https://mcp-avatar.diatech.solutions/mcp/ania?oauth=1" --auth oauth` and `hermes mcp login ania`; skills: `hermes plugins install rob-d3v/ania-plugins/plugins/ania --enable` |
 | Antigravity | `agy plugin install https://github.com/rob-d3v/ania-plugins/tree/main/antigravity/ania` |
 | Grok (grok.com) | Connectors → New Connector → Custom → `https://mcp-avatar.diatech.solutions/mcp/ania` |
 | Codex, Cursor, VS Code, Copilot | install this folder as an Agent Plugin, or `npx ania-mcp install <app>` |

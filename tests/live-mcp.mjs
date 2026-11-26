@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const P = (f) => JSON.parse(readFileSync(join(root, f), 'utf8'));
 const EXPECTED = 'https://mcp-avatar.diatech.solutions/mcp/ania';
+// Hermes (and the portable Agent Plugins entry) send a generic clientInfo; ?oauth=1 makes initialize answer 401 so they start OAuth.
+const EXPECTED_OAUTH = `${EXPECTED}?oauth=1`;
 const CORE = ['start_here', 'get_balance', 'quote_avatar', 'create_avatar', 'create_voice', 'train_voice',
   'studio_criar_projeto', 'studio_escrever_roteiro', 'studio_renderizar', 'studio_mostrar_video',
   'open_in_player', 'link_player', 'free_avatars', 'get_free', 'create_wake_word', 'install_in_project'];
@@ -22,7 +24,8 @@ const urls = {
   'grok/connector.json (grok.com)': P('grok/connector.json').server_url,
   'hermes/config-snippet.json (Hermes native)': P('hermes/config-snippet.json').mcp_servers.ania.url,
 };
-for (const [k, u] of Object.entries(urls)) ok(u === EXPECTED, `${k} → ${u}`);
+const forcesOauth = (k) => k.includes('Agent Plugins') || k.includes('Hermes native');
+for (const [k, u] of Object.entries(urls)) ok(u === (forcesOauth(k) ? EXPECTED_OAUTH : EXPECTED), `${k} → ${u}`);
 const versions = ['plugins/ania/.claude-plugin/plugin.json', 'plugins/ania/plugin.json',
   'antigravity/ania/.antigravity-plugin/plugin.json'].map((f) => P(f).version);
 const market = P('.claude-plugin/marketplace.json').plugins[0].version;
@@ -52,6 +55,13 @@ const noTitle = tools.filter((t) => !(t.title || t.annotations?.title)).map((t) 
 ok(noTitle.length === 0, `every tool has a title${noTitle.length ? ' (missing: ' + noTitle.join(', ') + ')' : ''}`);
 const prompts = (await rpc('prompts/list', {}, sid, 3)).body.result?.prompts || [];
 ok(prompts.length >= 4, `prompts/list → ${prompts.length}`);
+
+// 2b. ?oauth=1 forces the 401 on initialize, even for a generic client name (Hermes)
+{
+  const r = await fetch(EXPECTED_OAUTH, { method: 'POST', headers: H, body: JSON.stringify({ jsonrpc: '2.0', id: 9,
+    method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'mcp', version: '1.0' } } }) });
+  ok(r.status === 401 && /resource_metadata=/.test(r.headers.get('www-authenticate') || ''), `initialize ?oauth=1 as "mcp" → ${r.status}, WWW-Authenticate`);
+}
 
 // 3. a paid tool demands sign-in the standard way (RFC 9728) — nothing is spent
 const paid = await rpc('tools/call', { name: 'get_balance', arguments: {} }, sid, 4);

@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Ania: talking avatars, your own cloned voice, narrated videos (Ania Studio) and Ania Player.",
-    "version": "2.1.2"
+    "version": "2.1.3"
   },
   "plugins": [
     {
       "name": "ania",
       "source": "./plugins/ania",
       "description": "Create talking avatars, clone your voice, make narrated videos (Ania Studio) and put the avatar on your screen (Ania Player).",
-      "version": "2.1.2",
+      "version": "2.1.3",
       "category": "productivity",
       "homepage": "https://avatar.diatech.solutions/connect-ai"
     }

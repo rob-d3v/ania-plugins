@@ -8,7 +8,7 @@ sign-in (the portable format cannot carry one), so the installer also adds the n
 ```bash
 bash install.sh                 # or by hand:
 hermes plugins install rob-d3v/ania-plugins/plugins/ania --enable
-hermes mcp add ania --url https://mcp-avatar.diatech.solutions/mcp/ania --auth oauth
+hermes mcp add ania --url "https://mcp-avatar.diatech.solutions/mcp/ania?oauth=1" --auth oauth
 hermes mcp login ania           # browser sign-in to the Ania account, choose the monthly cap
 ```
 
