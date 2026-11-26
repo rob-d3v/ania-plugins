@@ -20,7 +20,7 @@ monthly spending cap for that connection.
 |---|---|
 | Claude Code | `/plugin install ania --marketplace rob-d3v/ania-plugins` (or `/plugin marketplace add rob-d3v/ania-plugins`, then `/plugin install ania@ania`); then `/mcp` → `plugin:ania:ania` → Authenticate |
 | Hermes Agent | `hermes mcp add ania --url https://mcp-avatar.diatech.solutions/mcp/ania --auth oauth` and `hermes mcp login ania`; skills: `hermes plugins install rob-d3v/ania-plugins/plugins/ania --enable` |
-| Antigravity | `agy plugin install https://github.com/rob-d3v/ania-plugins/tree/main/plugins/ania` |
+| Antigravity | `agy plugin install https://github.com/rob-d3v/ania-plugins/tree/main/antigravity/ania` |
 | Grok (grok.com) | Connectors → New Connector → Custom → `https://mcp-avatar.diatech.solutions/mcp/ania` |
 | Codex, Cursor, VS Code, Copilot | install this folder as an Agent Plugin, or `npx ania-mcp install <app>` |
 
@@ -34,7 +34,7 @@ avatar.diatech.solutions → Connections.
 
 | Part | What |
 |---|---|
-| `.mcp.json`, `mcp.json`, `mcp_config.json` | the same Ania MCP server, in Claude Code, Agent Plugins and Antigravity format |
+| `.mcp.json`, `mcp.json` | the same Ania MCP server, in Claude Code and Agent Plugins format |
 | `skills/get-started` | what Ania does and the rules on spending |
 | `skills/make-video` | the Ania Studio video flow |
 | `skills/avatar-on-screen` | Ania Player, OBS, website embed |

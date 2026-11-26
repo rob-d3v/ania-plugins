@@ -18,13 +18,13 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails
 const urls = {
   'plugins/ania/.mcp.json (Claude Code)': P('plugins/ania/.mcp.json').mcpServers.ania.url,
   'plugins/ania/mcp.json (Agent Plugins: Hermes, Codex, Grok Bot)': P('plugins/ania/mcp.json').mcpServers.ania.url,
-  'plugins/ania/mcp_config.json (Antigravity)': P('plugins/ania/mcp_config.json').mcpServers.ania.serverUrl,
+  'antigravity/ania/mcp_config.json (Antigravity)': P('antigravity/ania/mcp_config.json').mcpServers.ania.serverUrl,
   'grok/connector.json (grok.com)': P('grok/connector.json').server_url,
   'hermes/config-snippet.json (Hermes native)': P('hermes/config-snippet.json').mcp_servers.ania.url,
 };
 for (const [k, u] of Object.entries(urls)) ok(u === EXPECTED, `${k} → ${u}`);
 const versions = ['plugins/ania/.claude-plugin/plugin.json', 'plugins/ania/plugin.json',
-  'plugins/ania/.antigravity-plugin/plugin.json'].map((f) => P(f).version);
+  'antigravity/ania/.antigravity-plugin/plugin.json'].map((f) => P(f).version);
 const market = P('.claude-plugin/marketplace.json').plugins[0].version;
 ok(new Set([...versions, market]).size === 1, `one version everywhere (${versions.join(', ')}, marketplace ${market})`);
 

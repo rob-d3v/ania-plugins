@@ -11,7 +11,7 @@ copies it there). `plugins/ania/` is a single directory every host can read:
 |---|---|
 | `.claude-plugin/plugin.json`, `.mcp.json` | Claude Code, Grok Build |
 | `plugin.json`, `mcp.json` (Agent Plugins v1) | Hermes Agent, Codex, Grok Bot, Cursor, Copilot, VS Code |
-| `.antigravity-plugin/plugin.json`, `mcp_config.json` | Google Antigravity |
+| `../antigravity/ania/` (own copy, `antigravity/sync.sh`) | Google Antigravity |
 | `skills/*/SKILL.md` | all of the above |
 | `../.claude-plugin/marketplace.json` | Claude Code / Grok Build marketplace |
 
