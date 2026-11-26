@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ania": {
+      "type": "http",
+      "url": "https://mcp-avatar.diatech.solutions/mcp/ania"
+    }
+  }
+}

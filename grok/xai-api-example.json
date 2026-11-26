@@ -1,0 +1,13 @@
+{
+  "model": "grok-4",
+  "input": "List the free Ania avatars.",
+  "tools": [
+    {
+      "type": "mcp",
+      "server_url": "https://mcp-avatar.diatech.solutions/mcp/ania",
+      "server_label": "ania",
+      "server_description": "Ania: talking avatars, voice cloning, narrated videos, Ania Player",
+      "allowed_tools": ["start_here", "free_avatars", "search_avatars", "get_avatar", "studio_listar_vozes"]
+    }
+  ]
+}

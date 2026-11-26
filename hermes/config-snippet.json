@@ -1,0 +1,9 @@
+{
+  "_comment": "Same as these lines in ~/.hermes/config.yaml (native config wins over the plugin's anonymous entry, so sign-in works).",
+  "mcp_servers": {
+    "ania": {
+      "url": "https://mcp-avatar.diatech.solutions/mcp/ania",
+      "auth": "oauth"
+    }
+  }
+}

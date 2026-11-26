@@ -1,0 +1,13 @@
+{
+  "name": "Ania",
+  "description": "Talking avatars, your own cloned voice, narrated videos (Ania Studio) and Ania Player.",
+  "server_url": "https://mcp-avatar.diatech.solutions/mcp/ania",
+  "transport": "streamable-http",
+  "auth": "oauth (dynamic client registration, PKCE S256)",
+  "icon": "../plugins/ania/assets/logo.png",
+  "suggested_prompts": [
+    "What can Ania do?",
+    "Clone my voice so my videos sound like me.",
+    "Make a 1-minute video about my bakery with my avatar."
+  ]
+}

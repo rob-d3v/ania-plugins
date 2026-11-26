@@ -1,0 +1,21 @@
+{
+  "name": "ania",
+  "owner": {
+    "name": "Ania Models",
+    "email": "support@diatech.solutions"
+  },
+  "metadata": {
+    "description": "Ania: talking avatars, your own cloned voice, narrated videos (Ania Studio) and Ania Player.",
+    "version": "2.1.0"
+  },
+  "plugins": [
+    {
+      "name": "ania",
+      "source": "./plugins/ania",
+      "description": "Create talking avatars, clone your voice, make narrated videos (Ania Studio) and put the avatar on your screen (Ania Player).",
+      "version": "2.1.0",
+      "category": "productivity",
+      "homepage": "https://avatar.diatech.solutions/connect-ai"
+    }
+  ]
+}
